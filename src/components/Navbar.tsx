@@ -5,10 +5,10 @@ import { AnimatePresence, m } from "motion/react";
 import { FileText, Menu, X } from "lucide-react";
 
 const LINKS = [
-  { id: "story", label: "Story" },
   { id: "projects", label: "Projects" },
-  { id: "open-source", label: "Open source" },
-  { id: "skills", label: "Skills" },
+  { id: "contributions", label: "Contributions" },
+  { id: "repositories", label: "Repos" },
+  { id: "story", label: "Story" },
   { id: "journey", label: "Journey" },
   { id: "contact", label: "Contact" },
 ];

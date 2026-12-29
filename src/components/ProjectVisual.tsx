@@ -9,9 +9,9 @@ export function ProjectVisual({ kind, id }: { kind: Project["visual"]; id: strin
   const defs = (
     <defs>
       <linearGradient id={g} x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stopColor="#9d8cff" />
-        <stop offset=".55" stopColor="#ee8db9" />
-        <stop offset="1" stopColor="#f4c28c" />
+        <stop offset="0" stopColor="#3385ff" />
+        <stop offset=".55" stopColor="#38bdf8" />
+        <stop offset="1" stopColor="#4fe0c2" />
       </linearGradient>
     </defs>
   );

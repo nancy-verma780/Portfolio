@@ -6,7 +6,7 @@ import { ArrowDown, FileText } from "lucide-react";
 import { hero, profile } from "@/data/profile";
 import { GitHubIcon, LinkedInIcon } from "./icons";
 import { NameToggle } from "./NameToggle";
-import { ShelfScanner } from "./ShelfScanner";
+import { Portrait } from "./Portrait";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -47,23 +47,20 @@ export function Hero({ resumeHref }: { resumeHref: string | null }) {
       aria-label="Introduction"
       className="relative isolate flex min-h-[100svh] items-end overflow-hidden"
     >
-      {/* Watercolor wash: two soft blooms, drifting slowly, moving a little slower than the page. */}
+      {/* Grid and angled bands, moving a little slower than the page. */}
       <m.div aria-hidden="true" style={{ y: washY }} className="pointer-events-none absolute inset-0 -z-10">
-        <div className="animate-drift absolute -right-[18%] top-[6%] h-[62vmax] w-[62vmax] rounded-full bg-[radial-gradient(circle_at_40%_40%,rgba(157,140,255,0.32),rgba(238,141,185,0.18)_42%,transparent_68%)] blur-2xl" />
-        <div
-          className="animate-drift absolute -right-[4%] top-[34%] h-[38vmax] w-[38vmax] rounded-full bg-[radial-gradient(circle,rgba(244,194,140,0.16),transparent_65%)] blur-2xl"
-          style={{ animationDelay: "-9s" }}
-        />
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-ink" />
+        <div className="hero-grid absolute inset-0" />
+        <div className="hero-band absolute -right-1/4 top-[58%] h-40 w-[90%] bg-gradient-to-r from-transparent via-violet/15 to-violet/25" />
+        <div className="hero-band absolute -right-1/4 top-[76%] h-16 w-[70%] bg-gradient-to-r from-transparent to-apricot/15" />
       </m.div>
 
-      <m.div style={{ y: textY, opacity: fadeOut }} className="mx-auto grid w-full max-w-6xl items-center gap-12 px-5 pb-16 pt-28 sm:px-8 lg:grid-cols-[1.25fr_1fr]">
-        <div>
+      <m.div style={{ y: textY, opacity: fadeOut }} className="mx-auto grid w-full max-w-6xl items-center gap-12 px-5 pb-16 pt-28 sm:px-8 lg:grid-cols-[1.3fr_1fr]">
+        <div className="order-2 lg:order-1">
         <m.p {...fade(0.1)} className="mb-6 text-sm text-mist sm:text-base">
           {profile.location} <span className="mx-2 text-dim" aria-hidden="true">/</span> second-year B.Tech, CSE (AI &amp; ML)
         </m.p>
 
-        <h1 className="text-[clamp(3.75rem,11vw,7.5rem)] font-semibold leading-[0.9] tracking-[-0.045em]">
+        <h1 className="text-[clamp(3.25rem,9vw,6.5rem)] font-extrabold leading-[1] tracking-[-0.04em]">
           <Line delay={0.15}>
             <NameToggle en={first} hi={profile.nameHindi} />
           </Line>
@@ -77,7 +74,7 @@ export function Hero({ resumeHref }: { resumeHref: string | null }) {
             <m.p {...fade(0.55)} className="text-xl font-medium leading-snug tracking-tight text-paper sm:text-2xl">
               {profile.identity}
             </m.p>
-            <m.p {...fade(0.68)} className="mt-4 font-serif text-lg leading-relaxed text-mist">
+            <m.p {...fade(0.68)} className="mt-4 text-base leading-relaxed text-mist sm:text-lg">
               {hero.intro}
             </m.p>
           </div>
@@ -86,7 +83,7 @@ export function Hero({ resumeHref }: { resumeHref: string | null }) {
             <div className="flex flex-wrap gap-3">
               <a
                 href="#projects"
-                className="inline-flex items-center gap-2 rounded-full bg-paper px-5 py-3 text-sm font-medium text-ink transition-transform duration-300 hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 rounded-full bg-violet px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_30px_-10px_#3385ff] transition-transform duration-300 hover:-translate-y-0.5"
               >
                 View my work
               </a>
@@ -120,16 +117,16 @@ export function Hero({ resumeHref }: { resumeHref: string | null }) {
         </div>
 
         <m.a
-          href="#story"
+          href="#projects"
           {...fade(1.1)}
           className="mt-10 inline-flex items-center gap-2 text-sm text-dim transition-colors hover:text-mist"
         >
           <ArrowDown className="h-4 w-4 motion-safe:animate-bounce" aria-hidden="true" />
-          How I got here
+          See the projects
         </m.a>
         </div>
-        <m.div {...fade(0.5)}>
-          <ShelfScanner />
+        <m.div {...fade(0.3)} className="order-1 lg:order-2">
+          <Portrait />
         </m.div>
       </m.div>
     </section>

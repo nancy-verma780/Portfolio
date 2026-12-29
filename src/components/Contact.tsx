@@ -29,7 +29,7 @@ export function Contact() {
 
   return (
     <section id="contact" aria-labelledby="contact-title" className="relative isolate overflow-hidden">
-      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-[70%] bg-[radial-gradient(60%_80%_at_20%_100%,rgba(157,140,255,0.14),transparent_70%),radial-gradient(50%_70%_at_80%_100%,rgba(244,194,140,0.08),transparent_70%)]" />
+      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-[70%] bg-[radial-gradient(60%_80%_at_20%_100%,rgba(51,133,255,0.14),transparent_70%),radial-gradient(50%_70%_at_80%_100%,rgba(79,224,194,0.08),transparent_70%)]" />
       <div className="mx-auto grid max-w-6xl gap-14 px-5 pb-24 pt-24 sm:px-8 md:pb-32 md:pt-36 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
         <div>
           <Reveal>

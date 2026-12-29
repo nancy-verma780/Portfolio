@@ -3,8 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import { m } from "motion/react";
-import { ArrowUpRight, ExternalLink, MousePointerClick, X } from "lucide-react";
+import { m, useInView } from "motion/react";
+import { ArrowUpRight, ExternalLink, X } from "lucide-react";
 import { projects, type Project } from "@/data/profile";
 import { GitHubIcon } from "./icons";
 import { ProjectVisual } from "./ProjectVisual";
@@ -23,26 +23,43 @@ const DEMO_TITLE: Record<NonNullable<Project["demo"]>, string> = {
   tudum: "Hear the synthesised intro",
 };
 
-/** Real screenshots in a quiet browser frame; the second one fades in on hover. */
+/** Real screenshots in a browser frame. They cycle while hovered, and the dots jump to any one. */
 function ScreenStack({ screens, wide }: { screens: NonNullable<Project["screens"]>; wide?: boolean }) {
-  const [a, b] = screens;
+  const [i, setI] = useState(0);
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { amount: 0.6 });
+  useEffect(() => {
+    if (!inView || matchMedia("(prefers-reduced-motion: reduce)").matches || screens.length < 2) return;
+    const t = setInterval(() => setI((n) => (n + 1) % screens.length), 2600);
+    return () => clearInterval(t);
+  }, [inView, screens.length]);
   return (
-    <div className="flex h-full items-center justify-center">
+    <div ref={ref} className="flex h-full flex-col justify-center">
       <div className="w-full overflow-hidden rounded-lg border border-line bg-ink shadow-[0_24px_60px_-30px_rgba(0,0,0,0.8)] transition-transform duration-700 ease-[var(--ease-out-soft)] group-hover:scale-[1.025]">
-        <div className="flex items-center gap-1.5 border-b border-line px-3 py-2" aria-hidden="true">
-          <span className="h-2 w-2 rounded-full bg-ink-3" />
-          <span className="h-2 w-2 rounded-full bg-ink-3" />
-          <span className="h-2 w-2 rounded-full bg-ink-3" />
-        </div>
         <div className="relative aspect-[16/10]">
-          <Image src={a.src} alt={a.alt} fill sizes={wide ? "(min-width: 768px) 520px, 100vw" : "(min-width: 768px) 560px, 100vw"} className="object-cover object-top" />
-          {b && (
-            <Image src={b.src} alt="" aria-hidden="true" fill sizes="(min-width: 768px) 560px, 100vw" className="object-cover object-top opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
-          )}
+          {screens.map((sc, j) => (
+            <Image key={sc.src} src={sc.src} alt={j === i ? sc.alt : ""} fill sizes={wide ? "(min-width: 768px) 560px, 100vw" : "(min-width: 768px) 540px, 100vw"} className={`object-cover object-top transition-opacity duration-500 ${j === i ? "opacity-100" : "opacity-0"}`} />
+          ))}
         </div>
       </div>
+      {screens.length > 1 && (
+        <div className="relative z-[2] mt-3 flex justify-center gap-1" role="group" aria-label="Screenshots">
+          {screens.map((sc, j) => (
+            <button key={sc.src} type="button" onClick={() => setI(j)} aria-label={`Show screenshot ${j + 1}`} aria-current={i === j} className="p-1.5">
+              <span className={`block h-1.5 rounded-full transition-all ${i === j ? "w-6 bg-rose" : "w-1.5 bg-dim"}`} />
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
+}
+
+/** Feeds the pointer position to CSS so the card can light up under the cursor. */
+function spotlight(e: React.PointerEvent<HTMLElement>) {
+  const r = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty("--x", `${e.clientX - r.left}px`);
+  e.currentTarget.style.setProperty("--y", `${e.clientY - r.top}px`);
 }
 
 function Flow({ steps }: { steps: string[] }) {
@@ -67,19 +84,17 @@ function Flow({ steps }: { steps: string[] }) {
 function ProjectCard({ p, onOpen, wide }: { p: Project; onOpen: (p: Project) => void; wide?: boolean }) {
   return (
     <article
-      className={`wash-border group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-ink-2/60 transition-[transform,background-color] duration-500 ease-[var(--ease-out-soft)] hover:-translate-y-1 hover:bg-ink-2 ${
+      onPointerMove={spotlight}
+      className={`spot wash-border group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-ink-2/60 transition-[transform,background-color] duration-500 ease-[var(--ease-out-soft)] hover:-translate-y-1 hover:bg-ink-2 ${
         wide ? "md:grid md:grid-cols-[1.1fr_1fr]" : ""
       }`}
     >
       <div
-        className={`relative aspect-[9/5] border-b border-line bg-[radial-gradient(120%_90%_at_80%_0%,rgba(157,140,255,0.08),transparent_60%)] p-4 transition-[background-color] duration-700 group-hover:bg-ink-3/50 ${
+        className={`relative min-h-[15rem] border-b border-line bg-[radial-gradient(120%_90%_at_80%_0%,rgba(51,133,255,0.08),transparent_60%)] p-4 transition-[background-color] duration-700 group-hover:bg-ink-3/50 ${
           wide ? "md:order-2 md:aspect-auto md:border-b-0 md:border-l md:p-8" : ""
         }`}
       >
         {p.screens?.length ? <ScreenStack screens={p.screens} wide={wide} /> : p.visual ? <ProjectVisual kind={p.visual} id={p.slug} /> : <Flow steps={p.flow ?? []} />}
-        <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-line bg-ink/80 px-2.5 py-1 text-[11px] text-mist backdrop-blur">
-          <MousePointerClick className="h-3 w-3" aria-hidden="true" /> {p.demo ? "Interactive demo inside" : "Open for details"}
-        </span>
       </div>
 
       <div className={`flex flex-1 flex-col p-6 sm:p-7 ${wide ? "md:p-10" : ""}`}>
@@ -89,7 +104,7 @@ function ProjectCard({ p, onOpen, wide }: { p: Project; onOpen: (p: Project) => 
         </h3>
         <p className="mt-3 font-serif text-lg leading-snug text-paper/85">{p.oneLiner}</p>
 
-        <dl className="mt-5 space-y-3 text-sm leading-relaxed">
+        {wide && <dl className="mt-5 space-y-3 text-sm leading-relaxed">
           <div>
             <dt className="text-dim">Problem</dt>
             <dd className="text-mist">{p.problem}</dd>
@@ -98,7 +113,7 @@ function ProjectCard({ p, onOpen, wide }: { p: Project; onOpen: (p: Project) => 
             <dt className="text-dim">My role</dt>
             <dd className="text-mist">{p.role}</dd>
           </div>
-        </dl>
+        </dl>}
 
         {wide && (
           <ul className="mt-5 space-y-1.5 text-sm text-mist">
@@ -124,7 +139,7 @@ function ProjectCard({ p, onOpen, wide }: { p: Project; onOpen: (p: Project) => 
           <button
             type="button"
             onClick={() => onOpen(p)}
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-paper after:absolute after:inset-0 after:content-['']"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-paper after:absolute after:inset-0 after:z-[1] after:content-['']"
             aria-haspopup="dialog"
           >
             Read the breakdown
@@ -319,7 +334,7 @@ export function Projects() {
     <Section
       id="projects"
       title="Things I've built"
-      dek="The strongest work first. Open a card for the full breakdown."
+      dek="Real screens from each project. Open a card for the full story."
     >
       <div className="grid gap-5 md:grid-cols-2 md:gap-6">
         <Reveal className="md:col-span-2">

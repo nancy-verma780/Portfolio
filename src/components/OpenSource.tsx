@@ -2,17 +2,17 @@
 
 import { useMemo, useRef } from "react";
 import { useInView } from "motion/react";
-import { ArrowUpRight, GitMerge } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import github from "@/data/github.json";
-import { notablePRs, profile } from "@/data/profile";
+import { profile } from "@/data/profile";
 import { GitHubIcon } from "./icons";
-import { Reveal, RevealGroup, RevealItem } from "./Reveal";
+import { Reveal } from "./Reveal";
 import { Section } from "./Section";
 
 const LEVEL_FILL = [
   "var(--color-ink-3)",
-  "rgba(157,140,255,0.45)",
-  "rgba(157,140,255,0.9)",
+  "rgba(51,133,255,0.45)",
+  "rgba(51,133,255,0.9)",
   "var(--color-rose)",
   "var(--color-apricot)",
 ];
@@ -106,14 +106,12 @@ function Heatmap() {
 
 export function OpenSource() {
   const pr = github.pullRequests;
-  const top = pr.mergedByRepo.slice(0, 8);
-  const max = top[0]?.count ?? 1;
 
   return (
     <Section
       id="open-source"
-      title="Open source"
-      dek="Most of what I've learned about real codebases came from other people's repositories."
+      title="Contribution graph"
+      dek="A year of commits and pull requests. Hover any square."
     >
       <Reveal>
         <p className="max-w-3xl text-2xl font-medium leading-snug tracking-tight text-paper/90 md:text-3xl">
@@ -134,50 +132,6 @@ export function OpenSource() {
           More
         </div>
       </Reveal>
-
-      <div className="mt-14 grid gap-12 md:grid-cols-2 md:gap-16">
-        <div>
-          <h3 className="mb-6 text-lg font-semibold tracking-tight">Where my merged PRs landed</h3>
-          <RevealGroup as="ul" className="space-y-3.5">
-            {top.map((r) => (
-              <RevealItem as="li" key={r.repo}>
-                <a href={`https://github.com/${r.repo}/pulls?q=is%3Apr+author%3A${github.user}+is%3Amerged`} target="_blank" rel="noopener" className="group block">
-                  <div className="flex items-baseline justify-between gap-4 text-sm">
-                    <span className="truncate text-paper/90 transition-colors group-hover:text-paper">{r.repo.split("/")[1]}</span>
-                    <span className="tabular-nums text-mist">{r.count}</span>
-                  </div>
-                  <div className="mt-1.5 h-[3px] rounded-full bg-ink-3">
-                    <div className="h-full rounded-full bg-[image:var(--wash)] opacity-70 transition-opacity group-hover:opacity-100" style={{ width: `${(r.count / max) * 100}%` }} />
-                  </div>
-                </a>
-              </RevealItem>
-            ))}
-          </RevealGroup>
-        </div>
-
-        <div>
-          <h3 className="mb-6 text-lg font-semibold tracking-tight">A few I&apos;m proud of</h3>
-          <RevealGroup as="ul" className="divide-y divide-line/70 border-y border-line/70">
-            {notablePRs.map((p) => (
-              <RevealItem as="li" key={p.title}>
-                <a
-                  href={`https://github.com/${p.repo}/pulls?q=is%3Apr+author%3A${github.user}`}
-                  target="_blank"
-                  rel="noopener"
-                  className="group flex items-start gap-3 py-3.5"
-                >
-                  <GitMerge className="mt-0.5 h-4 w-4 shrink-0 text-violet" aria-hidden="true" />
-                  <span className="flex-1">
-                    <span className="block text-[0.95rem] text-paper/90 group-hover:text-paper">{p.title}</span>
-                    <span className="block text-xs text-dim">{p.repo}</span>
-                  </span>
-                  <ArrowUpRight className="h-4 w-4 shrink-0 text-dim transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-paper" aria-hidden="true" />
-                </a>
-              </RevealItem>
-            ))}
-          </RevealGroup>
-        </div>
-      </div>
 
       <Reveal className="mt-14">
         <a

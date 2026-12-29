@@ -42,7 +42,7 @@ email app with their message filled in, so the form always works.
 
 ## Photo and name toggle
 
-Your portrait is `public/nancy.webp` (set in `profile.photo`). The first name
+Your portrait is `public/nancy-green.webp` (set in `profile.photo`). The first name
 flips between `profile.name` and `profile.nameHindi` (नैंसी): automatically
 every few seconds, or on click/tap. It pauses on hover and stays still for
 visitors who prefer reduced motion.

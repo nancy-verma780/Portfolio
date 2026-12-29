@@ -6,6 +6,7 @@ import { ArrowDown, FileText } from "lucide-react";
 import { hero, profile } from "@/data/profile";
 import { GitHubIcon, LinkedInIcon } from "./icons";
 import { NameToggle } from "./NameToggle";
+import { ShelfScanner } from "./ShelfScanner";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -56,12 +57,13 @@ export function Hero({ resumeHref }: { resumeHref: string | null }) {
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-ink" />
       </m.div>
 
-      <m.div style={{ y: textY, opacity: fadeOut }} className="mx-auto w-full max-w-6xl px-5 pb-20 pt-32 sm:px-8 md:pb-28">
+      <m.div style={{ y: textY, opacity: fadeOut }} className="mx-auto grid w-full max-w-6xl items-center gap-12 px-5 pb-16 pt-28 sm:px-8 lg:grid-cols-[1.25fr_1fr]">
+        <div>
         <m.p {...fade(0.1)} className="mb-6 text-sm text-mist sm:text-base">
           {profile.location} <span className="mx-2 text-dim" aria-hidden="true">/</span> second-year B.Tech, CSE (AI &amp; ML)
         </m.p>
 
-        <h1 className="text-[clamp(3.75rem,13vw,10.5rem)] font-semibold leading-[0.9] tracking-[-0.045em]">
+        <h1 className="text-[clamp(3.75rem,11vw,7.5rem)] font-semibold leading-[0.9] tracking-[-0.045em]">
           <Line delay={0.15}>
             <NameToggle en={first} hi={profile.nameHindi} />
           </Line>
@@ -70,7 +72,7 @@ export function Hero({ resumeHref }: { resumeHref: string | null }) {
           </Line>
         </h1>
 
-        <div className="mt-10 grid gap-8 md:mt-12 md:grid-cols-[1fr_auto] md:items-end">
+        <div className="mt-8 flex flex-col gap-8">
           <div className="max-w-xl">
             <m.p {...fade(0.55)} className="text-xl font-medium leading-snug tracking-tight text-paper sm:text-2xl">
               {profile.identity}
@@ -80,7 +82,7 @@ export function Hero({ resumeHref }: { resumeHref: string | null }) {
             </m.p>
           </div>
 
-          <m.div {...fade(0.82)} className="flex flex-col gap-5 md:items-end">
+          <m.div {...fade(0.82)} className="flex flex-col gap-5">
             <div className="flex flex-wrap gap-3">
               <a
                 href="#projects"
@@ -120,11 +122,15 @@ export function Hero({ resumeHref }: { resumeHref: string | null }) {
         <m.a
           href="#story"
           {...fade(1.1)}
-          className="mt-16 inline-flex items-center gap-2 text-sm text-dim transition-colors hover:text-mist"
+          className="mt-10 inline-flex items-center gap-2 text-sm text-dim transition-colors hover:text-mist"
         >
           <ArrowDown className="h-4 w-4 motion-safe:animate-bounce" aria-hidden="true" />
           How I got here
         </m.a>
+        </div>
+        <m.div {...fade(0.5)}>
+          <ShelfScanner />
+        </m.div>
       </m.div>
     </section>
   );

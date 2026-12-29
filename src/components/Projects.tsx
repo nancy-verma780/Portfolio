@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import { m } from "motion/react";
 import { ArrowUpRight, ExternalLink, MousePointerClick, X } from "lucide-react";
-import { earlyBuilds, projects, upcoming, type Project } from "@/data/profile";
+import { projects, type Project } from "@/data/profile";
 import { GitHubIcon } from "./icons";
 import { ProjectVisual } from "./ProjectVisual";
 import { Reveal } from "./Reveal";
@@ -17,7 +17,7 @@ const DEMOS = {
   punar: dynamic(() => import("./demos/PunarDemo").then((m) => m.PunarDemo), { ssr: false, loading: demoLoading }),
   tudum: dynamic(() => import("./demos/TudumDemo").then((m) => m.TudumDemo), { ssr: false, loading: demoLoading }),
 };
-const DEMO_TITLE: Record<Project["demo"], string> = {
+const DEMO_TITLE: Record<NonNullable<Project["demo"]>, string> = {
   career: "Try the analysis pipeline",
   punar: "Run a failed payment through the gate",
   tudum: "Hear the synthesised intro",
@@ -45,6 +45,25 @@ function ScreenStack({ screens, wide }: { screens: NonNullable<Project["screens"
   );
 }
 
+function Flow({ steps }: { steps: string[] }) {
+  return (
+    <ol className="flex h-full items-center justify-center gap-1.5">
+      {steps.map((t, i) => (
+        <li key={t} className="flex items-center gap-1.5">
+          {i > 0 && <span aria-hidden="true" className="h-px w-3 bg-[image:var(--wash)] sm:w-5" />}
+          <m.span
+            animate={{ y: [0, -6, 0] }}
+            transition={{ duration: 2.4, repeat: Infinity, delay: i * 0.3 }}
+            className="rounded-lg border border-line bg-ink px-2 py-2 text-xs text-paper sm:px-3"
+          >
+            {t}
+          </m.span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 function ProjectCard({ p, onOpen, wide }: { p: Project; onOpen: (p: Project) => void; wide?: boolean }) {
   return (
     <article
@@ -57,9 +76,9 @@ function ProjectCard({ p, onOpen, wide }: { p: Project; onOpen: (p: Project) => 
           wide ? "md:order-2 md:aspect-auto md:border-b-0 md:border-l md:p-8" : ""
         }`}
       >
-        {p.screens?.length ? <ScreenStack screens={p.screens} wide={wide} /> : <ProjectVisual kind={p.visual} id={p.slug} />}
+        {p.screens?.length ? <ScreenStack screens={p.screens} wide={wide} /> : p.visual ? <ProjectVisual kind={p.visual} id={p.slug} /> : <Flow steps={p.flow ?? []} />}
         <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-line bg-ink/80 px-2.5 py-1 text-[11px] text-mist backdrop-blur">
-          <MousePointerClick className="h-3 w-3" aria-hidden="true" /> Interactive demo inside
+          <MousePointerClick className="h-3 w-3" aria-hidden="true" /> {p.demo ? "Interactive demo inside" : "Open for details"}
         </span>
       </div>
 
@@ -149,7 +168,7 @@ function DetailBlock({ title, items, list }: { title: string; items: string[]; l
   );
 }
 
-function Demo({ kind }: { kind: Project["demo"] }) {
+function Demo({ kind }: { kind: NonNullable<Project["demo"]> }) {
   const D = DEMOS[kind];
   return <D />;
 }
@@ -243,18 +262,18 @@ function ProjectDialog({ project, onClose }: { project: Project | null; onClose:
 
             {project.screens?.length ? <Gallery screens={project.screens} /> : null}
 
-            <section className="my-8 rounded-xl border border-line bg-ink-3/40 p-5 sm:p-6">
+            {project.demo && <section className="my-8 rounded-xl border border-line bg-ink-3/40 p-5 sm:p-6">
               <h4 className="mb-4 flex items-center gap-2 text-base font-semibold tracking-tight">
                 <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[image:var(--wash)]" />
                 {DEMO_TITLE[project.demo]}
               </h4>
               <Demo kind={project.demo} />
-            </section>
+            </section>}
 
             <section className="mb-8">
               <h4 className="mb-3 text-sm font-medium text-mist">How it fits together</h4>
               <div className="aspect-[9/5] rounded-xl border border-line bg-ink p-4 sm:p-6" data-vis-active>
-                <ProjectVisual kind={project.visual} id={`${project.slug}-dlg`} />
+                {project.visual ? <ProjectVisual kind={project.visual} id={`${project.slug}-dlg`} /> : <Flow steps={project.flow ?? []} />}
               </div>
             </section>
 
@@ -300,7 +319,7 @@ export function Projects() {
     <Section
       id="projects"
       title="Things I've built"
-      dek="Three projects I'd walk you through in an interview, one I'm about to start, and where it all began."
+      dek="The strongest work first. Open a card for the full breakdown."
     >
       <div className="grid gap-5 md:grid-cols-2 md:gap-6">
         <Reveal className="md:col-span-2">
@@ -311,42 +330,6 @@ export function Projects() {
             <ProjectCard p={p} onOpen={setOpen} />
           </Reveal>
         ))}
-      </div>
-
-      <div className="mt-6 grid gap-5 md:grid-cols-[1fr_1.1fr] md:gap-6">
-        <Reveal>
-          <a
-            href={upcoming.github}
-            target="_blank"
-            rel="noopener"
-            className="wash-border group block h-full rounded-2xl border border-dashed border-line p-6 transition-colors hover:bg-ink-2/60 sm:p-7"
-          >
-            <p className="text-xs text-mist">Up next</p>
-            <h3 className="mt-2 flex items-center gap-2 text-xl font-semibold tracking-tight">
-              {upcoming.name}
-              <ArrowUpRight className="h-4 w-4 text-mist transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
-            </h3>
-            <p className="mt-3 font-serif text-[1.05rem] leading-relaxed text-paper/80">{upcoming.oneLiner}</p>
-            <p className="mt-4 text-sm text-mist">{upcoming.status}</p>
-            <p className="mt-2 text-sm text-dim">Planned stack: {upcoming.stack.join(", ")}</p>
-          </a>
-        </Reveal>
-        <Reveal delay={0.08}>
-          <div className="h-full rounded-2xl border border-line p-6 sm:p-7">
-            <p className="text-xs text-mist">Where it started, 2025</p>
-            <h3 className="mt-2 text-xl font-semibold tracking-tight">Early Python builds</h3>
-            <ul className="mt-4 divide-y divide-line/70">
-              {earlyBuilds.map((b) => (
-                <li key={b.name}>
-                  <a href={b.href} target="_blank" rel="noopener" className="group flex items-baseline justify-between gap-4 py-2.5 text-sm">
-                    <span className="text-paper transition-colors group-hover:text-rose">{b.name}</span>
-                    <span className="text-right text-mist">{b.note}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </Reveal>
       </div>
 
       <ProjectDialog project={open} onClose={close} />

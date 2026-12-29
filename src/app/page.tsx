@@ -1,5 +1,7 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
+import { Contributed, Repositories } from "@/components/AllWork";
+import { ScrollBar, Stats } from "@/components/Highlights";
 import { Beyond } from "@/components/Beyond";
 import { Contact } from "@/components/Contact";
 import { EducationResume } from "@/components/EducationResume";
@@ -31,13 +33,17 @@ const jsonLd = {
 export default function Home() {
   return (
     <>
+      <ScrollBar />
       <Navbar resumeHref={resumeHref} />
       <main id="main">
         <Hero resumeHref={resumeHref} />
+        <Stats />
+        <Projects />
+        <Contributed />
+        <OpenSource />
+        <Repositories />
         <Story />
         <Focus />
-        <Projects />
-        <OpenSource />
         <Skills />
         <Journey />
         <EducationResume resumeHref={resumeHref} />

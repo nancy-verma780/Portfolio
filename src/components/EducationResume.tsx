@@ -10,7 +10,7 @@ export function EducationResume({ resumeHref }: { resumeHref: string | null }) {
       <TechScene className="scene-fade pointer-events-none absolute inset-0 -z-10 h-full w-full opacity-60" />
       <div className="grid items-center gap-12 md:grid-cols-[1.3fr_1fr]">
         <Reveal className="order-last flex justify-center py-6">
-          <PhotoRing src="/nancy-evening.webp" sizes="320px" className="w-60 sm:w-72 lg:w-80" />
+          <PhotoRing src="/nancy-evening-clear.webp" still className="w-56 sm:w-64" />
         </Reveal>
         <Reveal className="rounded-2xl border border-line bg-ink-2/80 p-7 backdrop-blur sm:p-9">
           <GraduationCap className="h-5 w-5 text-mist" aria-hidden="true" />

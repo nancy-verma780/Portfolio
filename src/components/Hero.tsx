@@ -7,6 +7,7 @@ import { hero, profile } from "@/data/profile";
 import { GitHubIcon, LinkedInIcon } from "./icons";
 import { NameToggle } from "./NameToggle";
 import { Portrait } from "./Portrait";
+import { TechScene } from "./TechScene";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -125,7 +126,9 @@ export function Hero({ resumeHref }: { resumeHref: string | null }) {
           See the projects
         </m.a>
         </div>
-        <m.div {...fade(0.3)} className="order-1 lg:order-2">
+        <m.div {...fade(0.3)} className="relative order-1 lg:order-2">
+          {/* The system she builds with, wired into the portrait. */}
+          <TechScene className="scene-fade pointer-events-none absolute left-1/2 top-[42%] -z-10 w-[30rem] max-w-none -translate-x-1/2 -translate-y-1/2 sm:w-[36rem] lg:w-[46rem]" />
           <Portrait />
         </m.div>
       </m.div>

@@ -1,17 +1,23 @@
-import Image from "next/image";
 import { profile } from "@/data/profile";
+import { PhotoRing } from "./PhotoRing";
 
-/** Round portrait inside a slowly turning ring, with her current goal underneath. */
+const badges = [
+  { label: "</> React · Next.js", at: "-left-6 top-6 sm:-left-12" },
+  { label: "AI / ML", at: "-right-4 top-1/3 sm:-right-10" },
+  { label: "Python", at: "-left-4 bottom-8 sm:-left-8" },
+];
+
+/** Round portrait with a few of her tools floating around it, and her current goal underneath. */
 export function Portrait() {
   return (
-    <div className="flex flex-col items-center gap-6">
-      <div className="group relative aspect-square w-60 sm:w-72 lg:w-[23rem]">
-        <div aria-hidden="true" className="absolute -inset-8 rounded-full bg-[radial-gradient(circle,rgba(51,133,255,0.35),transparent_68%)] blur-2xl" />
-        <div aria-hidden="true" className="ring-spin absolute inset-0 rounded-full bg-[conic-gradient(from_0deg,#3385ff,#4fe0c2,transparent_55%,#3385ff)]" />
-        <div aria-hidden="true" className="absolute -inset-4 rounded-full border border-dashed border-line" />
-        <div className="absolute inset-[5px] overflow-hidden rounded-full border-4 border-ink bg-ink">
-          <Image src={profile.photo} alt="Nancy Verma" fill priority sizes="368px" className="object-cover transition-transform duration-700 group-hover:scale-105" />
-        </div>
+    <div className="flex flex-col items-center gap-8">
+      <div className="relative">
+        <PhotoRing src={profile.photo} priority className="w-60 sm:w-72 lg:w-[23rem]" />
+        {badges.map((b, i) => (
+          <span key={b.label} aria-hidden="true" style={{ animationDelay: `${i * -2}s` }} className={`float absolute ${b.at} whitespace-nowrap rounded-xl border border-line bg-ink-2/85 px-3 py-1.5 font-mono text-xs text-paper shadow-[0_10px_30px_-12px_#3385ff] backdrop-blur`}>
+            {b.label}
+          </span>
+        ))}
       </div>
       <p className="flex items-center gap-2.5 rounded-full border border-line bg-ink-2/80 px-4 py-2 text-sm text-mist backdrop-blur">
         <span aria-hidden="true" className="h-2 w-2 animate-pulse rounded-full bg-apricot" />

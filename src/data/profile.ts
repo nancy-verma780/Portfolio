@@ -1,6 +1,6 @@
 /**
- * Every fact in this file comes from Nancy's public GitHub profile, her
- * repositories, or her pull requests (checked October 2026).
+ * Every fact in this file comes from Nancy's GitHub and LinkedIn profiles,
+ * repositories and pull requests (checked December 2026).
  * Fields set to `null` are things that could not be verified. Fill them in
  * from your resume/LinkedIn and the site will show them automatically.
  */
@@ -11,7 +11,7 @@ export const profile = {
   nameHindi: "नैंसी",
   photo: "/nancy.webp",
   handle: "nancy-verma780",
-  identity: "CSE (AI & ML) student who builds full-stack products and learns in open source.",
+  identity: "I build AI products for real-world problems and contribute to open source.",
   location: "Delhi, India",
   email: "nancy45815@gmail.com",
   links: {
@@ -93,10 +93,18 @@ export const story: Chapter[] = [
     tags: ["Payments", "Agents"],
   },
   {
+    when: "Sep – Nov 2026",
+    title: "Hackathons and research",
+    body: [
+      "My first hackathon ended on the podium: 3rd place at DronHackathon 2026. Then our team took Shelfora to Build with Bharat 5.0 at Microsoft, Gurugram, as one of 120 projects picked from 660.",
+      "I also presented our review paper, as second author, at ICOTET 2026.",
+    ],
+  },
+  {
     when: "Now",
     title: "Where I'm heading",
     body: [
-      "I'm in my second year. The next step is making the 'AI' in my projects earn its name: moving CareerAI from keyword matching to models that actually understand a resume, finishing AnaajSaathi, and keeping my DSA practice steady.",
+      "I'm in my second year and preparing for Google Summer of Code 2027. I'm also making the 'AI' in my projects earn its name: moving CareerAI from keyword matching to models that actually understand a resume, finishing AnaajSaathi, and keeping my DSA practice steady.",
     ],
   },
 ];
@@ -197,54 +205,51 @@ export type Project = {
     outcome: string[];
   };
   links: { github: string; live?: string };
-  visual: "career" | "punar" | "stream";
+  visual?: "career" | "punar" | "stream";
+  /** Pipeline drawn when there is no custom schematic. */
+  flow?: string[];
   /** Interactive demo ported from the project's real source code. */
-  demo: "career" | "punar" | "tudum";
+  demo?: "career" | "punar" | "tudum";
   /** Real screenshots in public/projects/<slug>/. Add your own here. */
   screens?: { src: string; alt: string; caption: string }[];
 };
 
 export const projects: Project[] = [
   {
-    slug: "careerai",
-    name: "CareerAI",
-    oneLiner: "Upload a resume and get your skills, a suggested role, the gaps, and a roadmap.",
-    status: "Working locally, in active development",
-    problem:
-      "Students often don't know which role their current skills point toward, what's missing for it, or what to build next.",
-    role: "Built end to end: the Next.js frontend and the FastAPI backend.",
-    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "FastAPI", "Supabase", "Gemini API", "spaCy", "pypdf"],
-    highlights: [
-      "Resume parsing for PDF and DOCX",
-      "Separate analysis modules for skills, role fit, gaps, score, and roadmap",
-      "Gemini-powered career chat that takes the student's profile as context",
-      "GitHub analyzer that reads a user's public repos and languages",
-    ],
+    slug: "shelfora",
+    name: "Shelfora",
+    oneLiner: "Turns the CCTV a store already has into live shelf inventory.",
+    status: "Team project, working prototype",
+    problem: "Empty shelves lose sales, and checking them by hand is slow.",
+    role: "Building it with Satyam Pandey and Bhaskar Pandey.",
+    stack: ["TypeScript", "YOLO11", "Computer vision"],
+    highlights: ["Watch, detect, find gaps, prioritise, alert", "Counts products slot by slot", "Selected among 120 of 660 teams at Build with Bharat 5.0"],
+    flow: ["CCTV", "Detect", "Gaps", "Alert"],
     detail: {
-      approach: [
-        "A resume goes in as a PDF or Word file. The backend extracts the text, matches it against a skill vocabulary, and recommends the role whose skill set overlaps most.",
-        "From that role it derives the missing skills, a resume score, a learning roadmap and project ideas, then stores the analysis in Supabase so a student can come back to their history.",
-        "Open-ended questions go to a separate career-chat endpoint, where Gemini answers with the student's profile as context.",
-      ],
-      architecture: [
-        "POST /upload-resume runs the full analysis pipeline",
-        "GET /history/{email} returns saved analyses from Supabase",
-        "POST /career-chat sends profile and question to Gemini",
-        "GET /github-analysis/{username} scores public repo activity",
-        "Next.js app with login, signup and a dashboard, using Supabase auth",
-      ],
-      challenges: [
-        "I kept each analysis step in its own module (skill extraction, recommender, gap analysis, roadmap) so any one of them can be replaced by a smarter model without touching the API.",
-        "The first version uses keyword matching for skills on purpose. It's predictable and easy to test, which made it a good baseline before adding NLP.",
-      ],
-      outcome: [
-        "The full flow works end to end on my machine.",
-        "Next: embedding-based skill extraction (spaCy is already wired in), tying every saved analysis to the signed-in user, and deploying it.",
-      ],
+      approach: ["Video from existing cameras goes to a YOLO11 model that finds products, counted slot by slot. Fast-selling gaps go to the top of the refill list."],
+      architecture: ["Camera feed", "YOLO11 product detection", "Gap finding and prioritisation", "Alert to the store manager"],
+      challenges: ["Using the cameras a store already has, instead of asking it to buy new hardware."],
+      outcome: ["Presented at Microsoft, Gurugram. The hosted demo runs on simulated store data."],
     },
-    links: { github: "https://github.com/nancy-verma780/CareerAI" },
-    visual: "career",
-    demo: "career",
+    links: { github: "https://github.com/nancy-verma780/Shelfora", live: "https://shelfora-peach.vercel.app" },
+  },
+  {
+    slug: "jeevansetu",
+    name: "JeevanSetu",
+    oneLiner: "Turns a citizen's emergency report into a hospital handover.",
+    status: "Prototype with simulated hospitals",
+    problem: "In an emergency, people lose time working out which hospital can actually take them.",
+    role: "Built as the implementation of a framework paper I co-authored.",
+    stack: ["TypeScript", "Machine learning", "Hindi and English"],
+    highlights: ["Three-step report with one-tap SOS", "Red-flag signs take over the screen with Call 112", "Hospitals must accept before a bed is held"],
+    flow: ["Report", "Priority", "Hospital", "Bed held"],
+    detail: {
+      approach: ["The server sets a preliminary priority with readable rules, filters hospitals by services and radius, then asks the best match to accept."],
+      architecture: ["Mobile-first citizen app", "Versioned priority rules with stored reasons", "Hospital accept or decline with a 2 minute limit"],
+      challenges: ["An unknown answer is never treated as a no."],
+      outcome: ["Not a validated triage tool: hospitals, beds and staff are simulated."],
+    },
+    links: { github: "https://github.com/nancy-verma780/Jeevan-Setu", live: "https://jeevansetu.onrender.com" },
   },
   {
     slug: "punarpay",
@@ -290,6 +295,47 @@ export const projects: Project[] = [
       { src: "/projects/punarpay/guardrails.webp", alt: "PunarPay merchant policy guardrails form with amount, confidence, retry and cooldown limits", caption: "Merchant guardrails the agent can never override" },
       { src: "/projects/punarpay/landing.webp", alt: "PunarPay landing page: detect payment failures, recover lost revenue within merchant guardrails", caption: "Landing page for the Razorpay Buildathon demo" },
     ],
+  },
+  {
+    slug: "careerai",
+    name: "CareerAI",
+    oneLiner: "Upload a resume and get your skills, a suggested role, the gaps, and a roadmap.",
+    status: "Working locally, in active development",
+    problem:
+      "Students often don't know which role their current skills point toward, what's missing for it, or what to build next.",
+    role: "Built end to end: the Next.js frontend and the FastAPI backend.",
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "FastAPI", "Supabase", "Gemini API", "spaCy", "pypdf"],
+    highlights: [
+      "Resume parsing for PDF and DOCX",
+      "Separate analysis modules for skills, role fit, gaps, score, and roadmap",
+      "Gemini-powered career chat that takes the student's profile as context",
+      "GitHub analyzer that reads a user's public repos and languages",
+    ],
+    detail: {
+      approach: [
+        "A resume goes in as a PDF or Word file. The backend extracts the text, matches it against a skill vocabulary, and recommends the role whose skill set overlaps most.",
+        "It then derives the missing skills (compared against a machine learning engineer profile for now), a resume score, a learning roadmap and project ideas, then stores the analysis in Supabase so a student can come back to their history.",
+        "Open-ended questions go to a separate career-chat endpoint, where Gemini answers with the student's profile as context.",
+      ],
+      architecture: [
+        "POST /upload-resume runs the full analysis pipeline",
+        "GET /history/{email} returns saved analyses from Supabase",
+        "POST /career-chat sends profile and question to Gemini",
+        "GET /github-analysis/{username} scores public repo activity",
+        "Next.js app with login, signup and a dashboard, using Supabase auth",
+      ],
+      challenges: [
+        "I kept each analysis step in its own module (skill extraction, recommender, gap analysis, roadmap) so any one of them can be replaced by a smarter model without touching the API.",
+        "The first version uses keyword matching for skills on purpose. It's predictable and easy to test, which made it a good baseline before adding NLP.",
+      ],
+      outcome: [
+        "The full flow works end to end on my machine.",
+        "Next: embedding-based skill extraction (spaCy is already wired in), tying every saved analysis to the signed-in user, and deploying it.",
+      ],
+    },
+    links: { github: "https://github.com/nancy-verma780/CareerAI" },
+    visual: "career",
+    demo: "career",
   },
   {
     slug: "netflix-dashboard",
@@ -362,10 +408,38 @@ export const notablePRs = [
 
 export const milestones = [
   {
+    title: "3rd place, DronHackathon",
+    org: "Dronacharya Group of Institutions",
+    year: "2026",
+    what: "Podium finish with my team after 30 hours of building.",
+    why: "My first hackathon.",
+  },
+  {
+    title: "Build with Bharat 5.0",
+    org: "National hackathon, Microsoft Gurugram",
+    year: "2026",
+    what: "Presented Shelfora, one of 120 projects selected from 660 teams.",
+    why: "Explaining a prototype to people who had never seen it.",
+  },
+  {
+    title: "ICOTET 2026",
+    org: "Conference on Optimization Techniques in Engineering and Technology",
+    year: "2026",
+    what: "Presented our review paper as second author.",
+    why: "My first research presentation.",
+  },
+  {
+    title: "Winter of Code Social",
+    org: "Code Social",
+    year: "2026",
+    what: "Accepted as a contributor for WOCS 2026.",
+    why: "Keeping the open-source habit going.",
+  },
+  {
     title: "GirlScript Summer of Code",
     org: "GSSoC",
     year: "2026",
-    what: "Contributor. Most of my summer pull requests went through this program.",
+    what: "#307 of 47,926 participants (top 1%), 50 merged PRs, 12,039 points.",
     why: "It's where I learned to work inside codebases and review cycles that weren't mine.",
     href: profile.links.gssoc,
   },
@@ -397,7 +471,7 @@ export const education = {
   degree: "B.Tech, Computer Science & Engineering",
   specialization: "Artificial Intelligence & Machine Learning",
   stage: "Second year",
-  institution: null as string | null, // e.g. "XYZ Institute of Technology, Delhi"
+  institution: "Dronacharya Group of Institutions, Greater Noida" as string | null, // e.g. "XYZ Institute of Technology, Delhi"
   dates: null as string | null, // e.g. "2025 – 2029"
   notes: null as string | null, // e.g. CGPA or relevant coursework, from your resume
 };

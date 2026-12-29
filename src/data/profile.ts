@@ -9,7 +9,7 @@ export const profile = {
   name: "Nancy Verma",
   /** Shown when the first name is toggled. */
   nameHindi: "नैंसी",
-  photo: "/nancy.webp",
+  photo: "/nancy-green.webp",
   handle: "nancy-verma780",
   identity: "I build AI products for real-world problems and contribute to open source.",
   location: "Delhi, India",
@@ -231,6 +231,11 @@ export const projects: Project[] = [
       challenges: ["Using the cameras a store already has, instead of asking it to buy new hardware."],
       outcome: ["Presented at Microsoft, Gurugram. The hosted demo runs on simulated store data."],
     },
+    screens: [
+      { src: "/projects/shelfora/1.webp", alt: "Store overview with shelf health and what to refill first", caption: "Store overview with shelf health and what to refill first" },
+      { src: "/projects/shelfora/2.webp", alt: "Live monitor with simulated camera detections", caption: "Live monitor with simulated camera detections" },
+      { src: "/projects/shelfora/3.webp", alt: "Stock availability analytics on sample data", caption: "Stock availability analytics on sample data" },
+    ],
     links: { github: "https://github.com/nancy-verma780/Shelfora", live: "https://shelfora-peach.vercel.app" },
   },
   {
@@ -249,6 +254,10 @@ export const projects: Project[] = [
       challenges: ["An unknown answer is never treated as a no."],
       outcome: ["Not a validated triage tool: hospitals, beds and staff are simulated."],
     },
+    screens: [
+      { src: "/projects/jeevansetu/1.webp", alt: "Citizen app: report, red-flag warning and hospital choice", caption: "Citizen app: report, red-flag warning and hospital choice" },
+      { src: "/projects/jeevansetu/2.webp", alt: "Hospital staff view of incoming requests", caption: "Hospital staff view of incoming requests" },
+    ],
     links: { github: "https://github.com/nancy-verma780/Jeevan-Setu", live: "https://jeevansetu.onrender.com" },
   },
   {
@@ -297,6 +306,45 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "khata",
+    name: "Khata",
+    oneLiner: "An expense tracker that shows students where their money goes.",
+    status: "Working web app",
+    problem: "Small daily spends like chai and auto rides quietly add up by the end of the month.",
+    role: "Built it.",
+    stack: ["JavaScript", "HTML", "CSS"],
+    highlights: ["Need or Want tag on every spend", "Rule-based money leak report", "No sign-up, data stays in the browser"],
+    detail: {
+      approach: ["Quick-add buttons make logging fast, and charts and a spending calendar show the pattern."],
+      architecture: ["Single web app", "Storage in the browser", "CSV export, backup and restore"],
+      challenges: ["Keeping it simple enough to use every day."],
+      outcome: ["Includes lessons with quizzes, scam-spotting practice and loan calculators."],
+    },
+    screens: [
+      { src: "/projects/khata/1.webp", alt: "Khata insights with spending chart and money leaks", caption: "Insights: where the money went" },
+      { src: "/projects/khata/2.webp", alt: "Khata home screen for adding a spend", caption: "Home: add a spend in seconds" },
+    ],
+    links: { github: "https://github.com/nancy-verma780/Khata" },
+  },
+  {
+    slug: "campusly",
+    name: "Campusly",
+    oneLiner: "One place to find campus events, join clubs and get a QR ticket.",
+    status: "Web app",
+    problem: "Students miss events because announcements are scattered.",
+    role: "Built it.",
+    stack: ["HTML", "JavaScript"],
+    highlights: ["Event discovery and registration", "QR-based tickets", "Clubs and bookmarks"],
+    detail: {
+      approach: ["Events, clubs and tickets live in one student dashboard."],
+      architecture: ["Event listing", "Registration", "Ticket and bookmark views"],
+      challenges: ["Making discovery quick on a single page."],
+      outcome: ["Events shown in the screenshot are sample data."],
+    },
+    screens: [{ src: "/projects/campusly/1.webp", alt: "Campusly home page", caption: "Home page with the next event countdown" }],
+    links: { github: "https://github.com/nancy-verma780/Campusly" },
+  },
+  {
     slug: "careerai",
     name: "CareerAI",
     oneLiner: "Upload a resume and get your skills, a suggested role, the gaps, and a roadmap.",
@@ -333,6 +381,9 @@ export const projects: Project[] = [
         "Next: embedding-based skill extraction (spaCy is already wired in), tying every saved analysis to the signed-in user, and deploying it.",
       ],
     },
+    screens: [
+      { src: "/projects/careerai/1.webp", alt: "CareerAI landing page", caption: "CareerAI landing page" },
+    ],
     links: { github: "https://github.com/nancy-verma780/CareerAI" },
     visual: "career",
     demo: "career",
@@ -370,6 +421,9 @@ export const projects: Project[] = [
       ],
       outcome: ["Deployed and usable in the browser."],
     },
+    screens: [
+      { src: "/projects/netflix/1.webp", alt: "Netflix-style landing screen", caption: "Netflix-style landing screen" },
+    ],
     links: {
       github: "https://github.com/nancy-verma780/Netflix-streaming-dashboard",
       live: "https://netflix-streaming-dashboard.vercel.app/",
@@ -429,13 +483,6 @@ export const milestones = [
     why: "My first research presentation.",
   },
   {
-    title: "Winter of Code Social",
-    org: "Code Social",
-    year: "2026",
-    what: "Accepted as a contributor for WOCS 2026.",
-    why: "Keeping the open-source habit going.",
-  },
-  {
     title: "GirlScript Summer of Code",
     org: "GSSoC",
     year: "2026",
@@ -444,26 +491,12 @@ export const milestones = [
     href: profile.links.gssoc,
   },
   {
-    title: "NSOC, SSOC and ECSOC",
-    org: "Student open-source programs",
-    year: "2026",
-    what: "Contributor in three more student open-source programs.",
-    why: "More projects, more maintainers, more styles of code to adapt to.",
-  },
-  {
     title: "Razorpay Buildathon",
     org: "Razorpay",
     year: "2026",
     what: "Built PunarPay for Track 03.",
     why: "My first time designing for money moving, where a wrong action is expensive.",
     href: "https://github.com/nancy-verma780/PunarPay",
-  },
-  {
-    title: "Pull Shark ×2",
-    org: "GitHub achievement",
-    year: "2026",
-    what: "Awarded for merged pull requests.",
-    why: "A small marker, but it tracks the work.",
   },
 ];
 

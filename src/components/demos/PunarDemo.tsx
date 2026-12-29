@@ -86,7 +86,7 @@ function Slider({ label, value, min, max, step = 1, format, onChange }: {
         <span className="text-mist">{label}</span>
         <span className="tabular-nums text-paper">{format(value)}</span>
       </span>
-      <input type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(Number(e.target.value))} className="mt-2 w-full accent-[#ee8db9]" />
+      <input type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(Number(e.target.value))} className="mt-2 w-full accent-[#38bdf8]" />
     </label>
   );
 }
@@ -125,7 +125,7 @@ export function PunarDemo() {
             type="checkbox"
             checked={tx.payment_status === "unknown_timeout"}
             onChange={(e) => set("payment_status", e.target.checked ? "unknown_timeout" : "failed")}
-            className="h-4 w-4 accent-[#ee8db9]"
+            className="h-4 w-4 accent-[#38bdf8]"
           />
           Bank timed out, so we don&apos;t know if money moved
         </label>

@@ -7,8 +7,7 @@ import { FileText, Menu, X } from "lucide-react";
 const LINKS = [
   { id: "projects", label: "Projects" },
   { id: "contributions", label: "Contributions" },
-  { id: "repositories", label: "Repos" },
-  { id: "story", label: "Story" },
+  { id: "skills", label: "Skills" },
   { id: "journey", label: "Journey" },
   { id: "contact", label: "Contact" },
 ];

@@ -64,7 +64,7 @@ export function TudumDemo() {
     const g = c?.getContext("2d");
     if (!c || !g) return;
     g.clearRect(0, 0, c.width, c.height);
-    g.strokeStyle = "#252836";
+    g.strokeStyle = "#1e2a45";
     g.lineWidth = 2;
     g.beginPath();
     g.moveTo(0, c.height / 2);
@@ -91,9 +91,9 @@ export function TudumDemo() {
     const g = c.getContext("2d")!;
     const data = new Uint8Array(analyser.fftSize);
     const grad = g.createLinearGradient(0, 0, c.width, 0);
-    grad.addColorStop(0, "#9d8cff");
-    grad.addColorStop(0.55, "#ee8db9");
-    grad.addColorStop(1, "#f4c28c");
+    grad.addColorStop(0, "#3385ff");
+    grad.addColorStop(0.55, "#38bdf8");
+    grad.addColorStop(1, "#4fe0c2");
     const end = performance.now() + 2600;
 
     const frame = () => {

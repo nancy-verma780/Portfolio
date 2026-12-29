@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Download, FileText, GraduationCap } from "lucide-react";
 import { education } from "@/data/profile";
 import { Reveal } from "./Reveal";
@@ -5,7 +6,10 @@ import { Reveal } from "./Reveal";
 export function EducationResume({ resumeHref }: { resumeHref: string | null }) {
   return (
     <section id="education" aria-labelledby="education-title" className="mx-auto max-w-6xl px-5 py-24 sm:px-8 md:py-28">
-      <div className={`grid gap-6 ${resumeHref ? "md:grid-cols-[1.2fr_1fr]" : ""}`}>
+      <div className="grid gap-6 md:grid-cols-[1.3fr_1fr]">
+        <Reveal className="relative order-last min-h-[24rem] overflow-hidden rounded-2xl border border-line md:row-span-2">
+          <Image src="/nancy-evening.webp" alt="Nancy Verma" fill sizes="(min-width: 768px) 440px, 100vw" className="object-cover object-top transition-transform duration-700 hover:scale-105" />
+        </Reveal>
         <Reveal className="rounded-2xl border border-line p-7 sm:p-9">
           <GraduationCap className="h-5 w-5 text-mist" aria-hidden="true" />
           <h2 id="education-title" className="mt-5 text-sm font-medium text-mist">Education</h2>
@@ -21,7 +25,7 @@ export function EducationResume({ resumeHref }: { resumeHref: string | null }) {
 
         {resumeHref && (
           <Reveal delay={0.08} className="relative overflow-hidden rounded-2xl border border-line bg-ink-2 p-7 sm:p-9">
-            <div aria-hidden="true" className="absolute -right-20 -top-20 h-60 w-60 rounded-full bg-[radial-gradient(circle,rgba(238,141,185,0.22),transparent_65%)] blur-xl" />
+            <div aria-hidden="true" className="absolute -right-20 -top-20 h-60 w-60 rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.22),transparent_65%)] blur-xl" />
             <FileText className="relative h-5 w-5 text-mist" aria-hidden="true" />
             <h2 className="relative mt-5 text-sm font-medium text-mist">Resume</h2>
             <p className="relative mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">Everything above, on one page.</p>

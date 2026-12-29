@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { animate, m, useInView, useScroll } from "motion/react";
 import github from "@/data/github.json";
-import { repos } from "@/data/repos";
+import { projects } from "@/data/profile";
 
 export function ScrollBar() {
   const { scrollYProgress } = useScroll();
@@ -29,7 +29,7 @@ export function Stats() {
     { n: github.pullRequests.reposWithMerged, label: "outside projects that merged my code" },
     { n: 307, pre: "#", label: "of 47,926 in GSSoC'26" },
   ];
-  const names = [...repos.filter((r) => r.kind !== "Practice").map((r) => r.name), ...github.pullRequests.mergedByRepo.slice(0, 10).map((r) => r.repo.split("/")[1])];
+  const names = [...projects.map((p) => p.name), ...github.pullRequests.mergedByRepo.slice(0, 10).map((r) => r.repo.split("/")[1])];
   return (
     <div className="border-y border-line bg-ink-2/50">
       <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-y-8 px-5 py-10 sm:px-8 md:grid-cols-4">

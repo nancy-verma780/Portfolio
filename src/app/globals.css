@@ -1,20 +1,20 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #0d0e14;
-  --color-ink-2: #151722;
-  --color-ink-3: #1c1f2c;
-  --color-line: #252836;
-  --color-paper: #ece9f1;
-  --color-mist: #9b9aae;
-  --color-dim: #6c6b80;
-  --color-violet: #9d8cff;
-  --color-rose: #ee8db9;
-  --color-apricot: #f4c28c;
+  --color-ink: #070b16;
+  --color-ink-2: #0d1424;
+  --color-ink-3: #131c31;
+  --color-line: #1e2a45;
+  --color-paper: #eef3fc;
+  --color-mist: #94a3c0;
+  --color-dim: #64748f;
+  --color-violet: #3385ff;
+  --color-rose: #38bdf8;
+  --color-apricot: #4fe0c2;
 
-  --font-display: var(--font-bricolage), var(--font-devanagari), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-bricolage), var(--font-devanagari), ui-sans-serif, system-ui, sans-serif;
-  --font-deva: var(--font-devanagari), var(--font-bricolage), sans-serif;
+  --font-display: var(--font-jakarta), var(--font-devanagari), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-jakarta), var(--font-devanagari), ui-sans-serif, system-ui, sans-serif;
+  --font-deva: var(--font-devanagari), var(--font-jakarta), sans-serif;
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -42,6 +42,7 @@ html {
 }
 
 body {
+  background: transparent;
   font-family: var(--font-display);
   font-optical-sizing: auto;
   text-rendering: optimizeLegibility;
@@ -87,16 +88,6 @@ body {
 .wash-border:hover::before,
 .wash-border:focus-within::before { opacity: 1; }
 
-/* Subtle paper grain over the whole page, static (no repaint cost). */
-.grain::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 60;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
 
 /* Slow drift for the hero wash. Transform-only, so it stays on the compositor. */
 @keyframes drift {
@@ -134,6 +125,14 @@ dialog { color: inherit; }
 
 @keyframes marquee { to { transform: translateX(-50%); } }
 .marquee { animation: marquee 40s linear infinite; }
-@keyframes scan { from { transform: translateY(-100%); } to { transform: translateY(600%); } }
-.scanline { background: linear-gradient(transparent, rgb(157 140 255 / 0.18), transparent); animation: scan 3.5s linear infinite; }
-@media (prefers-reduced-motion: reduce) { .marquee, .scanline { animation: none; } .scanline { display: none; } }
+
+/* A soft light that follows the cursor across a card. */
+.spot { background-image: radial-gradient(360px circle at var(--x, -400px) var(--y, -400px), rgb(51 133 255 / 0.14), transparent 70%); }
+@media (prefers-reduced-motion: reduce) { .marquee { animation: none; } }
+
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.ring-spin { animation: spin-slow 9s linear infinite; }
+/* Angled bands and a faint grid behind the hero. */
+.hero-grid { background-image: linear-gradient(rgb(51 133 255 / 0.09) 1px, transparent 1px), linear-gradient(90deg, rgb(51 133 255 / 0.09) 1px, transparent 1px); background-size: 56px 56px; -webkit-mask-image: radial-gradient(70% 70% at 60% 40%, #000, transparent); mask-image: radial-gradient(70% 70% at 60% 40%, #000, transparent); }
+.hero-band { transform: skewY(-12deg); }
+@media (prefers-reduced-motion: reduce) { .ring-spin { animation: none; } }

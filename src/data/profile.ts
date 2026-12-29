@@ -13,7 +13,7 @@ export const profile = {
   handle: "nancy-verma780",
   identity: "I build AI products for real-world problems and contribute to open source.",
   location: "Delhi, India",
-  email: "nancy45815@gmail.com",
+  email: "nancyverma4774@gmail.com",
   links: {
     github: "https://github.com/nancy-verma780",
     // Two LinkedIn URLs exist: the one you gave me and the one on your GitHub

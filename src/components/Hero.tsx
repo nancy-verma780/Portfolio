@@ -57,8 +57,12 @@ export function Hero({ resumeHref }: { resumeHref: string | null }) {
 
       <m.div style={{ y: textY, opacity: fadeOut }} className="mx-auto grid w-full max-w-6xl items-center gap-12 px-5 pb-16 pt-28 sm:px-8 lg:grid-cols-[1.3fr_1fr]">
         <div className="order-2 lg:order-1">
-        <m.p {...fade(0.1)} className="mb-6 text-sm text-mist sm:text-base">
+        <m.p {...fade(0.1)} className="mb-4 text-sm text-mist sm:text-base">
           {profile.location} <span className="mx-2 text-dim" aria-hidden="true">/</span> second-year B.Tech, CSE (AI &amp; ML)
+        </m.p>
+
+        <m.p {...fade(0.12)} className="mb-3 text-xl font-semibold text-paper sm:text-2xl">
+          <span aria-hidden="true" className="wave mr-2 inline-block">👋</span>Hi there, I&apos;m
         </m.p>
 
         <h1 className="text-[clamp(3.25rem,9vw,6.5rem)] font-extrabold leading-[1] tracking-[-0.04em]">
@@ -70,7 +74,7 @@ export function Hero({ resumeHref }: { resumeHref: string | null }) {
           </Line>
         </h1>
 
-        <div className="mt-8 flex flex-col gap-8">
+        <div className="mt-6 flex flex-col gap-6">
           <div className="max-w-xl">
             <m.p {...fade(0.55)} className="text-xl font-medium leading-snug tracking-tight text-paper sm:text-2xl">
               {profile.identity}

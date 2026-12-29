@@ -34,7 +34,7 @@ export function Contact() {
         <div>
           <Reveal>
             <h2 id="contact-title" className="text-[clamp(2.5rem,6vw,4.75rem)] font-semibold leading-[0.98] tracking-[-0.035em]">
-              Have something interesting to build?
+              Let&apos;s build something together.
             </h2>
             <p className="mt-6 max-w-md font-serif text-xl leading-relaxed text-mist">
               I&apos;m open to internships, open-source collaborations, and hackathon teams. Leave a note here, or reach me directly.

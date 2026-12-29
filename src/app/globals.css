@@ -145,3 +145,8 @@ g.float:nth-of-type(2n) { animation-delay: -3s; }
 @keyframes pulse-run { to { stroke-dashoffset: -260; } }
 .pulse { stroke-dasharray: 14 246; animation: pulse-run 3.2s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .float, .pulse { animation: none; } }
+
+/* A little wave, now and then. */
+@keyframes wave { 0%, 60%, 100% { rotate: 0deg; } 10%, 30% { rotate: 16deg; } 20%, 40% { rotate: -8deg; } }
+.wave { transform-origin: 70% 75%; animation: wave 2.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .wave { animation: none; } }

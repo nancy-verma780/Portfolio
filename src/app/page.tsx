@@ -1,5 +1,7 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
+import { About } from "@/components/About";
+import { SayHi } from "@/components/SayHi";
 import { Contributed } from "@/components/AllWork";
 import { ScrollBar, Stats } from "@/components/Highlights";
 import { Contact } from "@/components/Contact";
@@ -35,6 +37,7 @@ export default function Home() {
       <main id="main">
         <Hero resumeHref={resumeHref} />
         <Stats />
+        <About />
         <Projects />
         <Contributed />
         <OpenSource />
@@ -44,6 +47,7 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
+      <SayHi />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </>
   );

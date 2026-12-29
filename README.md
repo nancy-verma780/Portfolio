@@ -30,7 +30,7 @@ Things to fill in (left empty because they couldn't be verified):
 The form sends straight to your inbox through [Web3Forms](https://web3forms.com)
 (free, no backend, the key is not secret):
 
-1. Go to web3forms.com, enter nancy45815@gmail.com, and copy the access key
+1. Go to web3forms.com, enter nancyverma4774@gmail.com, and copy the access key
    they email you.
 2. Copy `.env.example` to `.env.local` and paste the key after
    `NEXT_PUBLIC_WEB3FORMS_KEY=`. Restart `npm run dev`.

@@ -11,13 +11,6 @@ const bricolage = localFont({
   display: "swap",
 });
 
-const newsreader = localFont({
-  src: "../fonts/newsreader.woff2",
-  variable: "--font-newsreader",
-  weight: "200 800",
-  display: "swap",
-});
-
 const devanagari = localFont({
   src: "../fonts/devanagari.woff2",
   variable: "--font-devanagari",
@@ -56,7 +49,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${bricolage.variable} ${newsreader.variable} ${devanagari.variable}`}>
+    <html lang="en" className={`${bricolage.variable} ${devanagari.variable}`}>
       <body className="grain bg-ink text-paper antialiased">
         <a
           href="#main"

@@ -1,11 +1,9 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
-import { Contributed, Repositories } from "@/components/AllWork";
+import { Contributed } from "@/components/AllWork";
 import { ScrollBar, Stats } from "@/components/Highlights";
-import { Beyond } from "@/components/Beyond";
 import { Contact } from "@/components/Contact";
 import { EducationResume } from "@/components/EducationResume";
-import { Focus } from "@/components/Focus";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
 import { Journey } from "@/components/Journey";
@@ -13,7 +11,6 @@ import { Navbar } from "@/components/Navbar";
 import { OpenSource } from "@/components/OpenSource";
 import { Projects } from "@/components/Projects";
 import { Skills } from "@/components/Skills";
-import { Story } from "@/components/Story";
 import { profile } from "@/data/profile";
 
 // Drop your resume at public/resume.pdf and every resume button appears automatically.
@@ -41,13 +38,9 @@ export default function Home() {
         <Projects />
         <Contributed />
         <OpenSource />
-        <Repositories />
-        <Story />
-        <Focus />
         <Skills />
         <Journey />
         <EducationResume resumeHref={resumeHref} />
-        <Beyond />
         <Contact />
       </main>
       <Footer />

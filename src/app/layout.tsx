@@ -1,12 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { MotionProvider } from "@/components/MotionProvider";
+import { TechBackground } from "@/components/TechBackground";
 import { profile } from "@/data/profile";
 import "./globals.css";
 
-const bricolage = localFont({
-  src: "../fonts/bricolage.woff2",
-  variable: "--font-bricolage",
+const jakarta = localFont({
+  src: "../fonts/jakarta.woff2",
+  variable: "--font-jakarta",
   weight: "200 800",
   display: "swap",
 });
@@ -43,20 +44,21 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0d0e14",
+  themeColor: "#070b16",
   colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${bricolage.variable} ${devanagari.variable}`}>
-      <body className="grain bg-ink text-paper antialiased">
+    <html lang="en" className={`${jakarta.variable} ${devanagari.variable}`}>
+      <body className="bg-ink text-paper antialiased">
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-md focus:bg-paper focus:px-4 focus:py-2 focus:text-ink"
         >
           Skip to content
         </a>
+        <TechBackground />
         <MotionProvider>{children}</MotionProvider>
       </body>
     </html>

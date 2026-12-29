@@ -16,8 +16,8 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "flex-end",
           padding: 80,
-          background: "#0d0e14",
-          color: "#ece9f1",
+          background: "#070b16",
+          color: "#eef3fc",
           position: "relative",
         }}
       >
@@ -29,11 +29,11 @@ export default function OpengraphImage() {
             width: 720,
             height: 720,
             borderRadius: 9999,
-            background: "radial-gradient(circle at 40% 40%, rgba(157,140,255,.55), rgba(238,141,185,.35) 45%, rgba(244,194,140,0) 70%)",
+            background: "radial-gradient(circle at 40% 40%, rgba(51,133,255,.55), rgba(56,189,248,.35) 45%, rgba(79,224,194,0) 70%)",
           }}
         />
         <div style={{ fontSize: 104, fontWeight: 700, letterSpacing: -4, lineHeight: 1 }}>{profile.name}</div>
-        <div style={{ fontSize: 36, marginTop: 28, color: "#9b9aae", maxWidth: 900, lineHeight: 1.3 }}>
+        <div style={{ fontSize: 36, marginTop: 28, color: "#94a3c0", maxWidth: 900, lineHeight: 1.3 }}>
           {profile.identity}
         </div>
         <div
@@ -42,7 +42,7 @@ export default function OpengraphImage() {
             height: 6,
             width: 240,
             borderRadius: 6,
-            background: "linear-gradient(90deg,#9d8cff,#ee8db9 55%,#f4c28c)",
+            background: "linear-gradient(90deg,#3385ff,#38bdf8 55%,#4fe0c2)",
           }}
         />
       </div>

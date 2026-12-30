@@ -5,14 +5,7 @@ import { AnimatePresence, m } from "motion/react";
 import { Check, Loader2, Send } from "lucide-react";
 import { profile } from "@/data/profile";
 
-/**
- * Sends to your inbox through Web3Forms (https://web3forms.com, free, no backend).
- * Put your access key in NEXT_PUBLIC_WEB3FORMS_KEY (see .env.example).
- * Without a key the form still works: it opens the visitor's email app,
- * pre-filled and addressed to you, so nothing is ever silently lost.
- */
-const ACCESS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || '19c01f96-8619-47fc-b3ee-97123bda30f2';
-
+/** Sends to /api/contact, which emails the message to me. */
 const TOPICS = ["Internship or job", "Collaboration", "Hackathon team", "Just saying hi"];
 
 type Status = "idle" | "sending" | "sent" | "error";
@@ -34,23 +27,13 @@ export function ContactForm() {
     const org = String(data.get("organization") ?? "").trim();
     const message = String(data.get("message") ?? "").trim();
 
-    if (!ACCESS_KEY) {
-      const body = `${message}\n\n${name}${org ? `, ${org}` : ""}\n${email}`;
-      window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(`${topic}: from ${name}`)}&body=${encodeURIComponent(body)}`;
-      return;
-    }
-
     setStatus("sending");
     setError("");
     try {
-      const res = await fetch("https://api.web3forms.com/submit", {
+      const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
-          access_key: ACCESS_KEY,
-          subject: `Portfolio: ${topic} from ${name}`,
-          from_name: "Portfolio contact form",
-          replyto: email,
           name,
           email,
           organization: org || "Not given",
@@ -147,9 +130,8 @@ export function ContactForm() {
                 className="inline-flex items-center gap-2 rounded-full bg-[image:var(--wash)] px-6 py-3 text-sm font-semibold text-ink transition-transform duration-300 hover:-translate-y-0.5 disabled:opacity-70"
               >
                 {status === "sending" ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Send className="h-4 w-4" aria-hidden="true" />}
-                {status === "sending" ? "Sending…" : ACCESS_KEY ? "Send message" : "Send via email"}
+                {status === "sending" ? "Sending…" : "Send message"}
               </button>
-              {!ACCESS_KEY && <p className="text-xs text-dim">Opens your email app with this message filled in.</p>}
             </div>
           </m.form>
         )}

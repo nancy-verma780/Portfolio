@@ -150,3 +150,6 @@ g.float:nth-of-type(2n) { animation-delay: -3s; }
 @keyframes wave { 0%, 60%, 100% { rotate: 0deg; } 10%, 30% { rotate: 16deg; } 20%, 40% { rotate: -8deg; } }
 .wave { transform-origin: 70% 75%; animation: wave 2.8s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .wave { animation: none; } }
+
+.ring-spin-reverse { animation: spin-slow 24s linear infinite reverse; }
+@media (prefers-reduced-motion: reduce) { .ring-spin-reverse { animation: none; } }

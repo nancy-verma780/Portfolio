@@ -27,18 +27,11 @@ Things to fill in (left empty because they couldn't be verified):
 
 ## Contact form
 
-The form sends straight to your inbox through [Web3Forms](https://web3forms.com)
-(free, no backend, the key is not secret):
+The form posts to `src/app/api/contact/route.ts`, which emails the message
+through Gmail. Set these in `.env.local` and in Vercel (never commit them):
 
-1. Go to web3forms.com, enter nancyverma4774@gmail.com, and copy the access key
-   they email you.
-2. Copy `.env.example` to `.env.local` and paste the key after
-   `NEXT_PUBLIC_WEB3FORMS_KEY=`. Restart `npm run dev`.
-3. On Vercel: Project Settings > Environment Variables > add the same
-   variable, then redeploy.
-
-Without a key, the button reads "Send via email" and opens the visitor's
-email app with their message filled in, so the form always works.
+- `GMAIL_USER`: the address that sends and receives the messages
+- `GMAIL_APP_PASSWORD`: a Google app password for that account
 
 ## Photo and name toggle
 

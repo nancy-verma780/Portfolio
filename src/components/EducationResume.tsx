@@ -1,6 +1,6 @@
 import { Download, FileText, GraduationCap } from "lucide-react";
 import { education } from "@/data/profile";
-import { PhotoRing } from "./PhotoRing";
+import { TechPhoto } from "./TechPhoto";
 import { Reveal } from "./Reveal";
 import { TechScene } from "./TechScene";
 
@@ -10,7 +10,7 @@ export function EducationResume({ resumeHref }: { resumeHref: string | null }) {
       <TechScene className="scene-fade pointer-events-none absolute inset-0 -z-10 h-full w-full opacity-60" />
       <div className="grid items-center gap-12 md:grid-cols-[1.3fr_1fr]">
         <Reveal className="order-last flex justify-center py-6">
-          <PhotoRing src="/nancy-evening-clear.webp" still className="w-56 sm:w-64" />
+          <TechPhoto src="/nancy-tech.webp" />
         </Reveal>
         <Reveal className="rounded-2xl border border-line bg-ink-2/80 p-7 backdrop-blur sm:p-9">
           <GraduationCap className="h-5 w-5 text-mist" aria-hidden="true" />
